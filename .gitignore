@@ -13,3 +13,4 @@ playwright-report/
 .dev.vars*
 .wrangler/
 *.sqlite*
+/wrangler.json

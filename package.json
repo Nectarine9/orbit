@@ -1,1 +1,1 @@
-{"name":"curtis-orbit","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test.mjs"},"devDependencies":{"@fontsource-variable/dm-sans":"^5","@fontsource/instrument-serif":"^5","playwright":"^1.56"}}
+{"name":"curtis-orbit","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test.mjs","build:cloudflare":"node cloudflare.mjs && npm run build"},"devDependencies":{"@fontsource-variable/dm-sans":"^5","@fontsource/instrument-serif":"^5","playwright":"^1.56","wrangler":"4.177.0"}}

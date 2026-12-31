@@ -19,3 +19,16 @@ DM Sans and Instrument Serif are served locally with their licences at /sans.txt
 ## Licence
 
 Orbit is released under the [MIT License](LICENSE). Third-party fonts retain their own licences.
+
+## Deploy from GitHub
+
+In Cloudflare Workers & Pages, open the existing `curtis-orbit` Worker. Under Settings → Builds, connect `Nectarine9/orbit` and enable automatic production builds for `main` only. Leave non-production builds disabled.
+
+Use the repository root and set these build variables before the first deployment.
+
+- `NODE_VERSION` = `24`
+- `ORBIT_D1_ID` = the UUID of the existing D1 database bound to `DB`. Verify the ID in Cloudflare. A valid UUID alone does not confirm which database it identifies.
+
+Use `npm run build:cloudflare` as the build command and `npx wrangler deploy` as the deploy command. The build generates an ignored Wrangler configuration and bundles the site into worker.mjs. Deployment does not run schema.sql. Keep the existing custom domain and database.
+
+After deployment, check the commit in the build log and run `node test.mjs https://orbit.curtis.network` for a read-only smoke test. Anyone who can push to main can update production.
