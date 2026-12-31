@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Orbit — curtis.network</title>
+    <meta
+      name="description"
+      content="Explore three imaginary worlds, launch a satellite and share its orbit. A little universe by curtis.network."
+    />
+    <link rel="icon" href="/orbit.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div id="sky">
+      <img id="planet" src="/0.webp" alt="" draggable="false" />
+      <canvas id="tracks" aria-hidden="true"></canvas>
+      <div id="signals"></div>
+    </div>
+    <header>
+      <a class="brand" href="https://curtis.network"
+        ><img src="/orbit.svg" width="39" height="39" alt="" />curtis.network</a
+      >
+      <div class="tools">
+        <button id="about">About Orbit</button>
+        <button class="round" id="pause" aria-label="Pause motion"></button>
+        <button class="round" id="full" aria-label="Enter fullscreen"></button>
+      </div>
+    </header>
+    <main>
+      <div class="label">
+        <span id="index">01</span><i></i><span id="type">Gas giant</span>
+      </div>
+      <h1 aria-live="polite">Aurelia</h1>
+      <p id="story">A sea of golden clouds wrapped in rings of ice and dust.</p>
+      <button class="primary" id="launch">Launch a satellite</button>
+    </main>
+    <footer>
+      <button id="fleet"><b></b><span id="count">Connecting…</span></button>
+      <nav aria-label="Explore planets">
+        <button class="round" id="prev" aria-label="Previous planet"></button>
+        <div id="choices"></div>
+        <button class="round" id="next" aria-label="Next planet"></button>
+      </nav>
+      <span id="clock"></span>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button class="round" id="close" aria-label="Close"></button>
+      <div id="content"></div>
+    </dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>

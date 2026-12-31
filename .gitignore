@@ -1,0 +1,15 @@
+node_modules/
+work/
+outputs/
+core*
+
+.astro/
+dist/
+worker.mjs
+test-results/
+playwright-report/
+
+.env*
+.dev.vars*
+.wrangler/
+*.sqlite*
