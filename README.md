@@ -32,3 +32,5 @@ Use the repository root and set these build variables before the first deploymen
 Use `npm run build:cloudflare` as the build command and `npx wrangler deploy` as the deploy command. The build generates an ignored Wrangler configuration and bundles the site into worker.mjs. Deployment does not run schema.sql. Keep the existing custom domain and database.
 
 After deployment, check the commit in the build log and run `node test.mjs https://orbit.curtis.network` for a read-only smoke test. Anyone who can push to main can update production.
+
+To verify an automatic deployment, match the commit SHA in Cloudflare Workers Builds with the latest commit on `main`.
