@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Orbit Imaging Lab</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="brand">
+      <svg width="37" height="37" viewBox="-20 -20 40 40" aria-hidden="true">
+        <circle r="12" fill="none" stroke="currentColor" stroke-width="2" />
+        <ellipse
+          rx="21"
+          ry="5"
+          transform="rotate(-38)"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        />
+        <circle cx="11" cy="-13" r="3" fill="#88eed0" /></svg
+      >Orbit <small>Imaging Lab</small>
+    </div>
+    <nav>
+      <button id="observe" class="on">Observe</button
+      ><button id="compare">Compare</button>
+    </nav>
+    <form action="/logout" method="post"><button>Log out ↗</button></form>
+  </header>
+  <main>
+    <div class="row mission">
+      <select id="fleet" aria-label="Active satellite"></select
+      ><button id="create">＋ New satellite</button><span class="spacer"></span
+      ><span id="count"></span>
+    </div>
+    <section id="desk">
+      <div class="columns">
+        <div class="viewer">
+          <img id="live" alt="Simulated live observation" />
+          <div class="overlay">
+            <span class="tag"><i></i> LIVE PREVIEW</span>
+            <h1 id="world"></h1>
+            <span id="coord"></span>
+          </div>
+          <button
+            id="expand"
+            title="Expand preview"
+            aria-label="Expand preview"
+          >
+            ⛶
+          </button>
+          <div class="event">
+            <p id="stage"></p>
+            <div id="stages"></div>
+          </div>
+        </div>
+        <aside>
+          <div class="label">
+            Simulation clock <button id="reset">Reset ↺</button>
+          </div>
+          <div class="row">
+            <button id="pause" aria-label="Pause or resume"></button
+            ><input
+              id="date"
+              aria-label="Set UTC time"
+              type="datetime-local"
+              step="1"
+              min="2041-01-01T00:00"
+              max="2045-12-31T23:59:59"
+            /><span>UTC</span>
+          </div>
+          <div class="row steps">
+            <select id="speed" aria-label="Speed">
+              <option>1×</option>
+              <option>60×</option>
+              <option>600×</option>
+              <option>3600×</option></select
+            ><button>+1h</button><button>+6h</button><button>+1d</button
+            ><button>+3d</button>
+          </div>
+          <hr />
+          <div class="label">Imaging instrument</div>
+          <div id="modes"></div>
+          <p id="legend"></p>
+          <div class="pair">
+            <label
+              >Perspective<select id="view">
+                <option>Horizon</option>
+                <option>Overhead</option>
+                <option>Oblique</option>
+                <option>Free orbit</option>
+              </select></label
+            >
+            <label
+              >Resolution<select id="size">
+                <option>512</option>
+                <option selected>1024</option>
+                <option>1536</option>
+              </select></label
+            >
+          </div>
+          <small id="track"></small
+          ><label class="auto"
+            ><input id="auto" type="checkbox" /> Auto capture every 6 sim
+            hours</label
+          >
+          <button class="primary" id="shoot">◎　Capture observation</button>
+        </aside>
+      </div>
+      <div class="row gallery">
+        <h2>Observations</h2>
+        <span id="used"></span><span class="spacer"></span
+        ><button id="review">Compare frames →</button>
+      </div>
+      <div id="cards"></div>
+    </section>
+    <section id="workspace" hidden>
+      <div class="row gallery">
+        <h2>Compare observations</h2>
+        <select id="layout" aria-label="Comparison mode">
+          <option>Side by side</option>
+          <option>Slider</option>
+          <option>Blink</option>
+        </select>
+      </div>
+      <p>
+        Pin up to four frames from observation details. Pins survive gallery
+        rotation in this tab until reload or clearing.
+      </p>
+      <div class="pair">
+        <select id="left" aria-label="Frame A"></select
+        ><select id="right" aria-label="Frame B"></select>
+      </div>
+      <p id="geometry"></p>
+      <div id="frames"></div>
+      <input id="slide" type="range" aria-label="Reveal frame A" value="50" />
+      <div id="info" class="pair"></div>
+      <button id="clear">Clear temporary pins</button>
+    </section>
+    <footer>
+      SIMULATED IMAGERY　 /　 LOCAL DEVICE STORAGE　 /　 C++ · WASM
+      <details>
+        <summary>Experiment notes</summary>
+        <p>
+          Start with Sable on Neris. Select Before, capture and pin the image,
+          then repeat at Peak and After. These presets use matching solar
+          angles. Reset returns to storm formation. Vesta shows Cinder's
+          eruption and Aurelia offers a ring survey.
+        </p>
+        <p>
+          Horizon, Overhead and Oblique are fixed virtual repeat passes. Free
+          orbit follows your satellite. Auto mode alternates instruments for the
+          active satellite while this tab is open. Large jumps coalesce to one
+          exposure. Select a frame for measured diagnostics. Logout locks
+          network access. Saved images remain on this device.
+        </p>
+      </details>
+    </footer>
+  </main>
+  <dialog id="new">
+    <form id="setup">
+      <div class="row">
+        <h2>New satellite</h2>
+        <button type="button" class="close">✕</button>
+      </div>
+      <label
+        >Name<input id="name" maxlength="28" required pattern=".*\S.*"
+      /></label>
+      <div class="pair">
+        <label
+          >Planet<select id="planet">
+            <option>Neris</option>
+            <option>Vesta</option>
+            <option>Aurelia</option>
+          </select></label
+        ><label>Beacon<input type="color" id="beacon" value="#8cead2" /></label>
+      </div>
+      <p>Choose two permanent instruments</p>
+      <div id="payload"></div>
+      <p id="hint"></p>
+      <button id="launch" class="primary">Launch satellite</button>
+    </form>
+  </dialog>
+  <dialog id="detail">
+    <div class="row">
+      <h2 id="title"></h2>
+      <button class="close">✕</button>
+    </div>
+    <div id="photo"></div>
+    <div id="meta"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</html>
